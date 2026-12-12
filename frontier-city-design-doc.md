@@ -685,6 +685,13 @@ Na het voltooien van de Amerikaanse frontier-campagne worden alle overige campag
 
 **Later, nog te bepalen**: of en welke overige campagnes (Mongools, Hellenistisch, Romeins, Bantu, Vikings, Spaanse conquista, VOC, Siberisch/Tataars) worden uitgewerkt. Geen cross-campagne bonussen tussen deze campagnes (zie hoofdstuk 14).
 
+### Dev mode (issue #587)
+
+Het spel heeft een dev mode voor testen en ontwikkelen. Onderdelen:
+
+- **Een campagne op een hogere streek beginnen**: Going West kan direct starten met de stad op een gekozen streek (`maakDebugSpelStatusGoingWest`, `initieleSpelStatus.ts`; `maakDebugWereldGoingWest`, `worldGoingWest.ts`). Te bereiken via de "Test: start op streek"-invoer op het campagne-select-scherm, of via de "Start hier"-knop per streek op de dev-mode-pagina. Streek 1 is gewoon de normale start. Niet bedoeld als onderdeel van de normale spelflow.
+- **Dev-mode-pagina**: de knop "Dev mode" in het hoofdmenu opent `DevModeScherm.tsx`. Daar staat per campagne (tutorial en Going West) de volledige kaart, met per streek de naam, het terrein per vakje en wat er op die streek gebeurt of wordt geïntroduceerd. De data komt uit `devModeContent.ts`, dat de echte worldgen leest. Nieuwe streek-gebeurtenissen die niet uit de kaartdata volgen, voeg je toe aan de tabellen bovenin dat bestand.
+
 ---
 
 ## 16. Wegen & de settler (bouw-ritme)
