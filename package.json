@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "pretest": "tsc --module commonjs --target es2020 --outDir ./dist-test --esModuleInterop --skipLibCheck --resolveJsonModule src/game/*.test.ts",
-    "test": "node --test dist-test/*.test.js"
+    "test": "node --test dist-test/*.test.js",
+    "simuleer": "tsc --module commonjs --target es2020 --outDir ./dist-sim --esModuleInterop --skipLibCheck --resolveJsonModule scripts/simuleer.ts && node dist-sim/scripts/simuleer.js"
   },
   "dependencies": {
     "next": "^14.2.5",
