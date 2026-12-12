@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { muziekAan as leesMuziekAan } from "@/game/save";
+import DevModeScherm from "@/components/DevModeScherm";
 import CampagneSelectScherm from "@/components/CampagneSelectScherm";
 import EncyclopediePaneel from "@/components/EncyclopediePaneel";
 import HoofdNavigatieScherm from "@/components/HoofdNavigatieScherm";
@@ -11,7 +12,7 @@ import GameRoot from "./GameRoot";
 import { useAchtergrondMuziek } from "./useAchtergrondMuziek";
 import { useKlikGeluid } from "./useKlikGeluid";
 
-type Scherm = "titel" | "navigatie" | "campagne" | "spel";
+type Scherm = "titel" | "navigatie" | "campagne" | "dev" | "spel";
 
 // Navigatie boven GameRoot (issue: "font en style" — beginscherm → campagne-
 // select → spel; en "een nieuw scherm waarin je kunt kiezen tussen
@@ -62,10 +63,25 @@ export default function AppRoot() {
           onCampagnes={() => setScherm("campagne")}
           onInstellingen={() => setToonInstellingen(true)}
           onEncyclopedie={() => setToonEncyclopedie(true)}
+          onDevMode={() => setScherm("dev")}
         />
         {toonInstellingen && <InstellingenPopup onSluiten={() => setToonInstellingen(false)} />}
         {toonEncyclopedie && <EncyclopediePaneel onSluiten={() => setToonEncyclopedie(false)} />}
       </>
+    );
+  }
+
+  if (scherm === "dev") {
+    return (
+      <DevModeScherm
+        onTerug={() => setScherm("navigatie")}
+        onStartGoingWestOpStreek={(streekHoogte) => {
+          setActieveCampagneId("going-west");
+          setLaadBijStart(false);
+          setDebugStreekHoogte(streekHoogte > 1 ? streekHoogte : undefined);
+          setScherm("spel");
+        }}
+      />
     );
   }
 

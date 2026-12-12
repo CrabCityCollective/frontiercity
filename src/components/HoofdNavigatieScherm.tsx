@@ -7,6 +7,8 @@ interface HoofdNavigatieSchermProps {
   // button in het hoofdmenu van het spel, onder campagnes en instellingen"):
   // zelfde overlay-patroon als `onInstellingen` hierboven (zie AppRoot).
   onEncyclopedie: () => void;
+  // Dev mode (issue #587): kaartoverzicht van de campagnes.
+  onDevMode: () => void;
 }
 
 // Navigatie-scherm ná het titelscherm (issue: "een nieuw scherm waarin je
@@ -14,7 +16,7 @@ interface HoofdNavigatieSchermProps {
 // spelstatus. "Campagnes" gaat naar het bestaande CampagneSelectScherm,
 // "Instellingen"/"Encyclopedie" openen hun pop-up als overlay boven dit
 // scherm (zie AppRoot).
-export default function HoofdNavigatieScherm({ onCampagnes, onInstellingen, onEncyclopedie }: HoofdNavigatieSchermProps) {
+export default function HoofdNavigatieScherm({ onCampagnes, onInstellingen, onEncyclopedie, onDevMode }: HoofdNavigatieSchermProps) {
   return (
     <div
       style={{
@@ -41,6 +43,9 @@ export default function HoofdNavigatieScherm({ onCampagnes, onInstellingen, onEn
         </button>
         <button className="fc-knop" onClick={onEncyclopedie} style={{ padding: "0.75rem 1rem", fontSize: "1rem" }}>
           Encyclopedie
+        </button>
+        <button className="fc-knop" onClick={onDevMode} style={{ padding: "0.75rem 1rem", fontSize: "1rem" }}>
+          Dev mode
         </button>
       </div>
     </div>
